@@ -4,6 +4,8 @@ const STORAGE_KEYS = {
   stats: "spider.stats.v1"
 };
 
+const APP_VERSION = "2026-03-27-mobile-refresh-1";
+
 const SUITS = {
   spades: { symbol: "♠", color: "black", label: "Spades" },
   hearts: { symbol: "♥", color: "red", label: "Hearts" },
@@ -237,7 +239,6 @@ function init() {
   const restoredGame = normalizeLoadedGame(loadStored(STORAGE_KEYS.game, null));
   if (restoredGame) {
     state.game = restoredGame;
-    flashMessage("Saved game restored. Pick up where you left off.");
   } else {
     startNewGame(state.settings.difficulty, { skipConfirm: true, recordStart: true });
   }
@@ -2068,5 +2069,12 @@ function registerServiceWorker() {
   if (!("serviceWorker" in navigator) || !secureEnough) {
     return;
   }
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+
+  navigator.serviceWorker
+    .register(`./sw.js?app=${encodeURIComponent(APP_VERSION)}`)
+    .then(() => navigator.serviceWorker.ready)
+    .then((registration) => {
+      registration.update().catch(() => {});
+    })
+    .catch(() => {});
 }
