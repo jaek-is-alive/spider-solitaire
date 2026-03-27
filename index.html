@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#153929" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Spider" />
+    <meta
+      name="description"
+      content="Mobile-first Spider Solitaire with deep settings, saved progress, hints, stats, and offline support."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icon-180.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Spider Solitaire</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="chrome-button" id="menuButton" type="button" aria-label="Open menu">
+          Menu
+        </button>
+        <div class="brand-block">
+          <p class="kicker">Standalone-friendly</p>
+          <h1>Spider Solitaire</h1>
+        </div>
+        <button class="chrome-button accent" id="quickNewButton" type="button">New</button>
+      </header>
+
+      <section class="hud-grid" id="hudGrid" aria-label="Game summary"></section>
+
+      <section class="install-banner hidden" id="installBanner" aria-live="polite">
+        <div>
+          <strong>Use it like an app.</strong>
+          <p id="installBannerText"></p>
+        </div>
+        <button class="ghost-button" id="dismissInstallBanner" type="button">Hide</button>
+      </section>
+
+      <section class="message-bar" id="messageBar" aria-live="polite"></section>
+
+      <main class="board-viewport" id="boardViewport">
+        <section class="board-top">
+          <div class="stock-wrap">
+            <div class="section-label">Stock</div>
+            <div class="stock-area" id="stockArea" aria-label="Stock piles"></div>
+          </div>
+          <div class="foundation-wrap">
+            <div class="section-label">Completed Runs</div>
+            <div class="foundation-area" id="foundationArea" aria-label="Completed suit runs"></div>
+          </div>
+        </section>
+
+        <section class="tableau" id="tableau" aria-label="Spider solitaire tableau"></section>
+      </main>
+
+      <footer class="action-dock" id="actionDock">
+        <button class="dock-button" data-action="undo" type="button">Undo</button>
+        <button class="dock-button" data-action="redo" type="button">Redo</button>
+        <button class="dock-button" data-action="hint" type="button">Hint</button>
+        <button class="dock-button accent" data-action="deal" type="button">Deal</button>
+        <button class="dock-button" data-action="autoFinish" type="button">Finish</button>
+      </footer>
+    </div>
+
+    <div class="sheet-backdrop hidden" id="sheetBackdrop" aria-hidden="true">
+      <section class="control-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <header class="sheet-header">
+          <div>
+            <p class="kicker">Game controls</p>
+            <h2 id="sheetTitle">Spider Console</h2>
+          </div>
+          <button class="chrome-button" id="closeSheetButton" type="button" aria-label="Close menu">
+            Close
+          </button>
+        </header>
+
+        <nav class="sheet-tabs" id="sheetTabs" aria-label="Control tabs">
+          <button class="tab-button active" data-tab="game" type="button">Game</button>
+          <button class="tab-button" data-tab="settings" type="button">Settings</button>
+          <button class="tab-button" data-tab="stats" type="button">Stats</button>
+          <button class="tab-button" data-tab="help" type="button">Help</button>
+        </nav>
+
+        <div class="sheet-body">
+          <section class="tab-panel active" data-panel="game" id="gamePanel"></section>
+          <section class="tab-panel" data-panel="settings" id="settingsPanel"></section>
+          <section class="tab-panel" data-panel="stats" id="statsPanel"></section>
+          <section class="tab-panel" data-panel="help" id="helpPanel"></section>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <div class="drag-layer" id="dragLayer" aria-hidden="true"></div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
