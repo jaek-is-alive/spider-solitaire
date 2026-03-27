@@ -296,6 +296,7 @@ body[data-card-back="pine"] {
 .board-viewport {
   padding: 0 10px 10px;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .board-top {
@@ -401,6 +402,8 @@ body[data-card-back="pine"] {
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 4px;
   align-items: start;
+  width: max-content;
+  min-width: 100%;
   padding-bottom: calc(var(--dock-height) + var(--safe-bottom) + 12px);
 }
 
@@ -836,6 +839,20 @@ body[data-card-back="pine"] {
   width: min(92vw, 420px);
 }
 
+.hud-grid,
+.install-banner,
+.message-bar,
+.board-viewport {
+  scrollbar-width: none;
+}
+
+.hud-grid::-webkit-scrollbar,
+.install-banner::-webkit-scrollbar,
+.message-bar::-webkit-scrollbar,
+.board-viewport::-webkit-scrollbar {
+  display: none;
+}
+
 .toast {
   padding: 0.88rem 1rem;
   border-radius: 18px;
@@ -870,16 +887,109 @@ body[data-card-back="pine"] {
 }
 
 @media (max-width: 760px) {
+  :root {
+    --card-width: clamp(42px, 10.8vw, 64px);
+  }
+
+  .topbar {
+    gap: 8px;
+    padding: 10px 10px 4px;
+  }
+
+  .brand-block h1,
+  .sheet-header h2 {
+    font-size: clamp(1.12rem, 5vw, 1.5rem);
+  }
+
+  .kicker,
+  .section-label {
+    margin-bottom: 2px;
+    font-size: 0.62rem;
+  }
+
+  .chrome-button,
+  .ghost-button {
+    padding: 0.68rem 0.9rem;
+  }
+
   .hud-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    grid-template-columns: none;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 10px 4px;
+  }
+
+  .hud-card {
+    min-width: 90px;
+    padding: 0.56rem 0.72rem;
+    border-radius: 16px;
+  }
+
+  .hud-card .label {
+    margin-bottom: 0.1rem;
+    font-size: 0.58rem;
+  }
+
+  .hud-card .value {
+    font-size: 0.98rem;
+  }
+
+  .install-banner,
+  .message-bar {
+    margin: 0 10px 6px;
+    padding: 0.74rem 0.86rem;
+    border-radius: 18px;
+  }
+
+  .install-banner {
+    overflow-x: auto;
+  }
+
+  .message-bar {
+    min-height: 0;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    overflow-x: auto;
   }
 
   .board-top {
-    grid-template-columns: 1fr;
+    grid-template-columns: max-content max-content;
+    gap: 10px;
+    width: max-content;
+    min-width: 100%;
+    padding: 4px 2px 8px;
   }
 
   .foundation-area {
     justify-content: flex-start;
+    flex-wrap: nowrap;
+  }
+
+  .stock-area,
+  .foundation-area {
+    gap: 6px;
+  }
+
+  .board-viewport {
+    padding: 0 8px 6px;
+  }
+
+  .tableau {
+    gap: 6px;
+    padding-bottom: calc(var(--dock-height) + var(--safe-bottom) + 10px);
+  }
+
+  .action-dock {
+    gap: 6px;
+    padding: 8px 10px calc(var(--safe-bottom) + 10px);
+  }
+
+  .dock-button {
+    min-height: 50px;
+    padding: 0.72rem 0.4rem;
+    font-size: 0.9rem;
   }
 
   .control-sheet {
@@ -889,26 +999,32 @@ body[data-card-back="pine"] {
 
 @media (max-width: 520px) {
   .topbar {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "brand new"
-      "menu menu";
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
   }
 
   .topbar .brand-block {
-    grid-area: brand;
+    min-width: 0;
   }
 
   .topbar #quickNewButton {
-    grid-area: new;
+    justify-self: end;
   }
 
   .topbar #menuButton {
-    grid-area: menu;
+    justify-self: start;
+  }
+
+  .topbar .kicker {
+    display: none;
+  }
+
+  .brand-block h1 {
+    font-size: 1.06rem;
   }
 
   .hud-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 8px;
   }
 
   .install-banner {
